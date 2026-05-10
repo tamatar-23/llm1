@@ -31,8 +31,37 @@ The intelligence of the Multi-Agent Orchestration System is distributed across h
 5. **Synthesis Agent**: The final compiler. It ingests the raw data, resolves any contradictions flagged by the Critique Agent, and constructs the final user-facing response. It is mandated to generate a precise provenance map, linking every sentence in the final output back to its original source or tool invocation.
 6. **Compression Agent**: The memory manager. When the Orchestrator detects that the accumulated conversation history is approaching the maximum allowable token budget, the Compression Agent performs a lossy summarization of conversational filler while strictly preserving structured data, citations, and tool outputs (lossless).
 7. **Meta Agent**: The optimization engine. Running asynchronously after evaluation suites, it analyzes historical failures, identifies poorly performing agent prompts, and proposes Git-style diff modifications to improve future performance.
+### LLM Orchestration Structure
 
-## Integrated Tooling and Failovers
+The system follows a hub-and-spoke orchestration model where the **Orchestrator** maintains the state and manages the lifecycle of each reasoning step.
+
+```mermaid
+graph TD
+    User([User Query]) --> ORCH[Orchestrator]
+    ORCH --> DA[Decomposition Agent]
+    DA -- "Sub-tasks" --> ORCH
+    ORCH --> RA[RAG Agent]
+    RA -- "Knowledge Context" --> ORCH
+    ORCH --> CA[Critique Agent]
+    CA -- "Confidence Score / Flags" --> ORCH
+    ORCH --> SA[Synthesis Agent]
+    SA -- "Final Response" --> User
+    
+    subgraph "Context & Budget"
+        ORCH <--> CBM[Context Budget Manager]
+        CBM --> Comp[Compression Agent]
+    end
+    
+    subgraph "Continuous Improvement"
+        ORCH --> MA[Meta Agent]
+        MA -- "Prompt Refinements" --> DB[(PostgreSQL)]
+    end
+```
+
+#### Key Orchestration Principles:
+- **Stateless Sub-Agents**: Specialized agents do not store history; they receive the current `Context` object and return a `Mutation`.
+- **Adversarial Looping**: If the **Critique Agent** returns a low confidence score, the Orchestrator can trigger a re-route back to the **RAG** or **Decomposition** agents.
+- **Budget-Aware Pruning**: The **Context Budget Manager** monitors token usage in real-time. If the budget is exceeded, it halts the loop and invokes the **Compression Agent** before resuming.
 
 The Multi-Agent Orchestration System agents are equipped with specific tools to interact with the external world. Every tool is wrapped in rigorous try/catch blocks with defined failure contracts (e.g., timeouts, missing data). 
 
