@@ -1,5 +1,12 @@
 # Multi-Agent Orchestration System
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
+![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+
 The Multi-Agent Orchestration System represents a production-grade approach to multi-agent Large Language Model (LLM) orchestration. It is designed from the ground up to handle complex, ambiguous, and multi-step reasoning tasks by employing dynamic routing, adversarial robustness evaluation, and a persistent, self-improving prompt optimization loop. Built for scalability, comprehensive observability, and real-time streaming, the Multi-Agent Orchestration System leverages a sophisticated context budget management system to ensure that reasoning tasks are orchestrated securely and efficiently without exceeding token limits or incurring unnecessary costs.
 
 ## Architecture and Core Philosophy
