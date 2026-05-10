@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+alembic
+psycopg2-binary
+pgvector
+redis
+celery
+groq
+e2b-code-interpreter
+tavily-python
+sse-starlette
+tiktoken
+python-dotenv
